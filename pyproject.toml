@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "android-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Mobile security audit MCP server — wraps apktool, jadx, mobsf, androguard, frida-helpers, and adjacent Android security tooling under one MCP surface"
 requires-python = ">=3.12"
 license = "AGPL-3.0-or-later"
@@ -31,7 +31,7 @@ dependencies = [
     # boundaries. tree_sitter + tree_sitter_javascript drive the slicer
     # itself. All four are pure-Python so they install cleanly inside
     # the FastMCP runtime.
-    "hermes-dec>=1.0.0",           # Hermes (.hbc) decompiler — pure Python
+    "hermes-dec>=0.1.8",           # Hermes (.hbc) decompiler — pure Python
     "jsbeautifier>=1.15.0",        # plain-JS unminifier
     "tree-sitter>=0.21.0",         # syntactic slicer engine
     "tree-sitter-javascript>=0.21.0",   # JS grammar for the slicer
@@ -43,22 +43,19 @@ dynamic = [
     # instead of running it externally. Most operators keep frida out of the
     # MCP and use the dedicated frida-server-on-device flow.
     "frida>=16.0.0",
-    "frida-tools>=12.0.0",
 ]
 scanners = [
-    # Optional pure-Python static scanners that this MCP shells out to.
-    # Operators install these into the same venv they run android-mcp from
-    # so the CLIs land on PATH. CLIs that are not pip-installable (apktool,
+    # Optional Python CLI tools that this MCP shells out to. Operators
+    # install them into the same venv they run android-mcp from so their
+    # CLIs land on PATH. CLIs that are not pip-installable (apktool,
     # jadx, adb, drozer-agent, AndroBugs, MobSF) stay in the OS-prereq
     # README table — they cannot be expressed here.
-    "qark>=4.0.0",
     "objection>=1.11.0",
 ]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
     "ruff>=0.5.0",
-    "mypy>=1.10",
     # JSON Schema 2020-12 validator — drives tests/test_schemas.py which
     # asserts every registered MCP tool exposes a valid input schema.
     "jsonschema>=4.21",
