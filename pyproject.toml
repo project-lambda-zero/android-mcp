@@ -43,22 +43,19 @@ dynamic = [
     # instead of running it externally. Most operators keep frida out of the
     # MCP and use the dedicated frida-server-on-device flow.
     "frida>=16.0.0",
-    "frida-tools>=12.0.0",
 ]
 scanners = [
-    # Optional pure-Python static scanners that this MCP shells out to.
-    # Operators install these into the same venv they run android-mcp from
-    # so the CLIs land on PATH. CLIs that are not pip-installable (apktool,
+    # Optional Python CLI tools that this MCP shells out to. Operators
+    # install them into the same venv they run android-mcp from so their
+    # CLIs land on PATH. CLIs that are not pip-installable (apktool,
     # jadx, adb, drozer-agent, AndroBugs, MobSF) stay in the OS-prereq
     # README table — they cannot be expressed here.
-    "qark>=4.0.0",
     "objection>=1.11.0",
 ]
 dev = [
     "pytest>=8.0",
     "pytest-asyncio>=0.23",
     "ruff>=0.5.0",
-    "mypy>=1.10",
     # JSON Schema 2020-12 validator — drives tests/test_schemas.py which
     # asserts every registered MCP tool exposes a valid input schema.
     "jsonschema>=4.21",

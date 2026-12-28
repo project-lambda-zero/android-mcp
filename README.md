@@ -43,7 +43,7 @@ Two status values describe each row:
 | `tools/apksigner.py` | `verify_apk_signing` | needs-binary | `apksigner` on PATH (Android SDK build-tools, `sdkmanager 'build-tools;34.0.0'`) |
 | `tools/adb.py` | `adb_devices`, `adb_install`, `adb_uninstall`, `adb_logcat_capture`, `adb_dumpsys` | needs-binary | `adb` on PATH (Android platform-tools) |
 | `tools/drozer.py` | `drozer_scan_apk` | needs-binary | `drozer` CLI on PATH + drozer agent running on the connected device |
-| `tools/qark.py` | `qark_scan` | needs-binary | `pip install -e '.[scanners]'` lands the `qark` CLI |
+| `tools/qark.py` | `qark_scan` | needs-binary | `qark` CLI on PATH (installed separately; not included in the `scanners` extra) |
 | `tools/objection.py` | `objection_patch_apk`, `objection_explore` | needs-binary | `pip install -e '.[scanners]'` lands the `objection` CLI |
 | `tools/androbugs.py` | `androbugs_scan` | needs-binary | AndroBugs Framework checkout + `ANDROBUGS_HOME` env (https://github.com/AndroBugs/AndroBugs_Framework); Python 2.7 on PATH unless the prebuilt `androbugs.exe` is used |
 | `tools/frida_helpers.py` | `frida_list_running_devices`, `frida_dump_process_modules`, `frida_attach_and_trace_calls` | needs-binary | `pip install -e '.[dynamic]'` lands the `frida` Python client + `frida-server` running on the device |
