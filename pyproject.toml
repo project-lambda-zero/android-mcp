@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "android-mcp"
-version = "0.1.0"
+version = "0.1.1"
 description = "Mobile security audit MCP server — wraps apktool, jadx, mobsf, androguard, frida-helpers, and adjacent Android security tooling under one MCP surface"
 requires-python = ">=3.12"
 license = "AGPL-3.0-or-later"
@@ -31,7 +31,7 @@ dependencies = [
     # boundaries. tree_sitter + tree_sitter_javascript drive the slicer
     # itself. All four are pure-Python so they install cleanly inside
     # the FastMCP runtime.
-    "hermes-dec>=1.0.0",           # Hermes (.hbc) decompiler — pure Python
+    "hermes-dec>=0.1.8",           # Hermes (.hbc) decompiler — pure Python
     "jsbeautifier>=1.15.0",        # plain-JS unminifier
     "tree-sitter>=0.21.0",         # syntactic slicer engine
     "tree-sitter-javascript>=0.21.0",   # JS grammar for the slicer
